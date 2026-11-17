@@ -1,63 +1,102 @@
 services:
 
-  mj-db:
+  # ================================================================
+  # AUTH DATABASE - For authentication & user management
+  # ================================================================
+  mj-auth-db:
     image: postgres:16-alpine
+    container_name: mj-auth-db
     environment:
-      POSTGRES_DB: mountain_journey
+      POSTGRES_DB: mj_auth_db
       POSTGRES_USER: mj_user
       POSTGRES_PASSWORD: mj_password
     ports:
-      - "5433:5432"   # 5433 en local pour ne pas entrer en conflit avec ton PostgreSQL local (port 5432)
+      - "5433:5432"   # Auth DB on 5433
     volumes:
-      - mj-db-data:/var/lib/postgresql/data
-      - ./mj-moteur/src/main/resources/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mj-auth-db-data:/var/lib/postgresql/data
+      - ./mj-auth/src/main/resources/init-auth.sql:/docker-entrypoint-initdb.d/init-auth.sql
     networks:
       - mj-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U mj_user -d mountain_journey"]
+      test: ["CMD-SHELL", "pg_isready -U mj_user -d mj_auth_db"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  # ================================================================
+  # DATA DATABASE - For maps, sentiers, geodata
+  # ================================================================
+  mj-data-db:
+    image: postgres:16-alpine
+    container_name: mj-data-db
+    environment:
+      POSTGRES_DB: mj_data_db
+      POSTGRES_USER: mj_user
+      POSTGRES_PASSWORD: mj_password
+    ports:
+      - "5434:5432"   # Data DB on 5434
+    volumes:
+      - mj-data-db-data:/var/lib/postgresql/data
+      - ./mj-moteur/src/main/resources/init-moteur.sql:/docker-entrypoint-initdb.d/init-moteur.sql
+    networks:
+      - mj-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mj_user -d mj_data_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ================================================================
+  # AUTH SERVICE
+  # ================================================================
   mj-auth:
     build:
       context: ./mj-auth
+    container_name: mj-auth
     ports:
       - "8081:8081"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://mj-db:5432/mountain_journey
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://mj-auth-db:5432/mj_auth_db
       - SPRING_DATASOURCE_USERNAME=mj_user
       - SPRING_DATASOURCE_PASSWORD=mj_password
       - JWT_SECRET=local_docker_secret_key_must_be_at_least_256_bits_long_ok
     depends_on:
-      mj-db:
+      mj-auth-db:
         condition: service_healthy
     networks:
       - mj-network
 
+  # ================================================================
+  # ENGINE / MOTEUR SERVICE
+  # ================================================================
   mj-moteur:
     build:
       context: ./mj-moteur
+    container_name: mj-moteur
     ports:
       - "8080:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://mj-db:5432/mountain_journey
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://mj-data-db:5432/mj_data_db
       - SPRING_DATASOURCE_USERNAME=mj_user
       - SPRING_DATASOURCE_PASSWORD=mj_password
       - JWT_SECRET=local_docker_secret_key_must_be_at_least_256_bits_long_ok
     depends_on:
-      mj-db:
+      mj-data-db:
         condition: service_healthy
       mj-auth:
         condition: service_started
     networks:
       - mj-network
 
+  # ================================================================
+  # FRONTEND
+  # ================================================================
   mj-front:
     build:
       context: ./mj-front
+    container_name: mj-front
     ports:
       - "4200:80"
     depends_on:
@@ -67,7 +106,8 @@ services:
       - mj-network
 
 volumes:
-  mj-db-data:
+  mj-auth-db-data:
+  mj-data-db-data:
 
 networks:
   mj-network:
