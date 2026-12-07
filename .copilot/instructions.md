@@ -1,6 +1,6 @@
-# 🏔️ Mountain Journey - Copilot Instructions
+# Mountain Journey - Copilot Instructions
 
-## 📋 Overview
+## Overview
 
 **Mountain Journey** est une application web pour créer, gérer et partager des sentiers de randonnée avec un moteur 3D puissant.
 
@@ -11,7 +11,7 @@ L'application utilise une architecture **microservices** avec trois modules prin
 
 ---
 
-## 🏗️ Architecture Générale
+## Architecture Générale
 
 ```
 mountain-journey/
@@ -25,7 +25,7 @@ mountain-journey/
 
 ---
 
-## 📦 Module 1 : Frontend (mj-front)
+## Module 1 : Frontend (mj-front)
 
 **Technologie** : Angular + TypeScript
 **Port** : 4200 (développement)
@@ -54,7 +54,7 @@ npm run front:test     # Tests
 
 ---
 
-## 🔐 Module 2 : Auth Service (mj-auth)
+## Module 2 : Auth Service (mj-auth)
 
 **Technologie** : Spring Boot (Java/Maven)
 **Port** : 8081 (par défaut)
@@ -82,7 +82,7 @@ npm run auth:test      # Tests unitaires
 
 ---
 
-## 🚂 Module 3 : Engine / Moteur (mj-moteur)
+## Module 3 : Engine / Moteur (mj-moteur)
 
 **Technologie** : Spring Boot (Java/Maven)
 **Port** : 8080 (par défaut)
@@ -110,7 +110,7 @@ npm run moteur:test    # Tests unitaires
 
 ---
 
-## 🚀 Démarrage de l'Application
+## Démarrage de l'Application
 
 ### Installation Complète
 ```bash
@@ -132,7 +132,7 @@ npm run docker:logs   # Affiche les logs
 
 ---
 
-## 📡 Communication Entre Modules
+## Communication Entre Modules
 
 ### Frontend ↔ Auth Service
 - **Purpose** : Authentification et gestion des sessions
@@ -151,7 +151,7 @@ npm run docker:logs   # Affiche les logs
 
 ---
 
-## 🗂️ Structure des Fichiers Importants
+## Structure des Fichiers Importants
 
 ### Frontend
 - `src/app/` : Composants Angular principaux
@@ -172,7 +172,7 @@ npm run docker:logs   # Affiche les logs
 
 ---
 
-## ⚙️ Configuration Recommandée pour Copilot
+## Configuration Recommandée pour Copilot
 
 Quand vous travaillez sur un module spécifique :
 
@@ -182,7 +182,7 @@ Quand vous travaillez sur un module spécifique :
 
 ---
 
-## 🔧 Troubleshooting Rapide
+## Troubleshooting Rapide
 
 | Problème | Solution |
 |----------|----------|
@@ -194,7 +194,7 @@ Quand vous travaillez sur un module spécifique :
 
 ---
 
-## 📚 Documentation Additionnelle
+## Documentation Additionnelle
 
 - Voir `README.MD` pour les détails généraux
 - Voir `TODO.MD` pour les tâches en cours
@@ -202,7 +202,7 @@ Quand vous travaillez sur un module spécifique :
 
 ---
 
-## 👤 Auteur
+## Auteur
 
 Figueira Thibaut
 

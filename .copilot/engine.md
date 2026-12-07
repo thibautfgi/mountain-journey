@@ -1,10 +1,10 @@
 # Engine / Moteur (mj-moteur) - Instructions Détaillées
 
-## 🚂 Vue d'ensemble
+## Vue d'ensemble
 
 Le moteur est le cœur de l'application Mountain Journey. Il gère toute la logique métier pour les sentiers et la visualisation 3D.
 
-## 🎯 Responsabilités
+## Responsabilités
 
 - Gestion des sentiers (CRUD)
 - Traitement des données géospatiales
@@ -13,7 +13,7 @@ Le moteur est le cœur de l'application Mountain Journey. Il gère toute la logi
 - Visualisation 3D intégration
 - Stockage des données géographiques
 
-## 🛠️ Stack Technologique
+##  Stack Technologique
 
 - **Framework** : Spring Boot
 - **Language** : Java
@@ -22,7 +22,7 @@ Le moteur est le cœur de l'application Mountain Journey. Il gère toute la logi
 - **Geospatial** : Peut utiliser PostGIS, GeoTools, etc.
 - **Database** : (À vérifier - PostgreSQL/PostGIS recommandé)
 
-## 📂 Structure du Projet
+## Structure du Projet
 
 ```
 mj-moteur/
@@ -42,7 +42,7 @@ mj-moteur/
 └── Dockerfile               # Docker config
 ```
 
-## 🔌 Endpoints Principaux
+## Endpoints Principaux
 
 ### Trails
 - `GET /api/trails` : Récupérer tous les sentiers
@@ -60,7 +60,7 @@ mj-moteur/
 - `GET /api/trails/search?name=...` : Rechercher sentiers
 - `GET /api/trails/nearby?lat=...&lng=...&radius=...` : Sentiers proches
 
-## 📊 Modèles de Données
+## Modèles de Données
 
 ### Trail
 ```
@@ -95,7 +95,7 @@ mj-moteur/
 - trails (relation N:N)
 ```
 
-## 🗺️ Données Géospatiales
+##  Données Géospatiales
 
 L'application utilise des coordonnées :
 - **Latitude/Longitude** : WGS84 (EPSG:4326)
@@ -105,14 +105,14 @@ Peut utiliser des bibliothèques comme :
 - **GeoTools** : Traitement géospatial
 - **PostGIS** : Extension PostgreSQL pour données géo
 
-## 📐 Calculs Couramment Utilisés
+## Calculs Couramment Utilisés
 
 - **Distance entre deux points** : Formule de Haversine
 - **Distance totale d'un sentier** : Somme des segments
 - **Élévation** : Différence d'altitude
 - **Pente** : (élévation / distance) * 100
 
-## 🚀 Commands
+## Commands
 
 ```bash
 npm run moteur:install  # Maven clean install
@@ -120,7 +120,7 @@ npm run moteur:start    # Démarrage du service (port 8080)
 npm run moteur:test     # Tests unitaires
 ```
 
-## ⚙️ Configuration
+##  Configuration
 
 Le fichier `application.properties` contient :
 - Port du service (8080)
@@ -138,7 +138,7 @@ spring.jpa.hibernate.ddl-auto=validate
 mapbox.api.key=your-mapbox-key
 ```
 
-## 🔄 Flux Typique
+## Flux Typique
 
 1. Frontend demande la liste des sentiers : `GET /api/trails`
 2. Engine retourne la liste depuis la DB
@@ -148,14 +148,14 @@ mapbox.api.key=your-mapbox-key
 6. Engine retourne trail + waypoints + 3D data
 7. Frontend affiche la visualisation 3D avec Mapbox
 
-## 🌐 Intégration Mapbox
+## Intégration Mapbox
 
 - Mapbox fournit les cartes et les fonctionnalités 3D
 - L'engine expose les données au format GeoJSON
 - Le frontend utilise Mapbox GL JS pour l'affichage
 - Les coordonnées doivent être en WGS84
 
-## 🐛 Points d'Attention
+## Points d'Attention
 
 - Vérifier que PostGIS est installé si utilisé
 - Vérifier que les coordonnées sont en WGS84

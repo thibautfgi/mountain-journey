@@ -4,7 +4,7 @@
 
 Le frontend est une application **Angular** qui gère l'interface utilisateur pour Mountain Journey.
 
-## 🎯 Responsabilités
+## Responsabilités
 
 - Affichage des sentiers sur une carte interactive (Mapbox)
 - Création et édition de nouveaux sentiers
@@ -12,7 +12,7 @@ Le frontend est une application **Angular** qui gère l'interface utilisateur po
 - Gestion du profil utilisateur
 - Visualisation 3D des cartes
 
-## 🛠️ Stack Technologique
+##  Stack Technologique
 
 - **Framework** : Angular 15+
 - **Language** : TypeScript
@@ -21,7 +21,7 @@ Le frontend est une application **Angular** qui gère l'interface utilisateur po
 - **Mapping** : Mapbox GL JS
 - **Build Tool** : Angular CLI
 
-## 📂 Structure du Projet
+## Structure du Projet
 
 ```
 mj-front/
@@ -42,7 +42,7 @@ mj-front/
 └── package.json            # Dépendances npm
 ```
 
-## 🔌 Services Principaux
+## Services Principaux
 
 ### AuthService
 - Login/Register des utilisateurs
@@ -61,7 +61,7 @@ mj-front/
 - Affichage des sentiers
 - Interaction avec la carte 3D
 
-## 🚀 Commands
+## Commands
 
 ```bash
 npm run front:start      # Démarrage dev server
@@ -70,7 +70,7 @@ npm run front:test       # Tests unitaires
 npm run front:lint       # Linting (si configuré)
 ```
 
-## 🔗 Configuration Proxy
+## Configuration Proxy
 
 Le fichier `proxy.conf.json` redirige les appels API vers les services backend :
 
@@ -87,14 +87,14 @@ Le fichier `proxy.conf.json` redirige les appels API vers les services backend :
 }
 ```
 
-## 🔐 Authentification
+## Authentification
 
 - Login/Register page accessible sans auth
 - Route guards pour protéger les pages
 - Token stocké dans localStorage
 - Header Authorization inclus dans les requêtes
 
-## 🎨 Composants Importants
+## Composants Importants
 
 - `MapComponent` : Affichage de la carte Mapbox
 - `TrailListComponent` : Liste des sentiers
@@ -102,12 +102,12 @@ Le fichier `proxy.conf.json` redirige les appels API vers les services backend :
 - `LoginComponent` : Page de login
 - `ProfileComponent` : Profil utilisateur
 
-## ⚙️ Environnements
+## ️ Environnements
 
 - **Development** : `src/environments/environment.ts`
 - **Production** : `src/environments/environment.prod.ts`
 
-## 🐛 Points d'Attention
+## Points d'Attention
 
 - Vérifier les CORS headers du backend
 - Vérifier que les ports (8080, 8081) sont corrects dans proxy.conf.json

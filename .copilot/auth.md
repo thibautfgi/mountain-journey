@@ -1,10 +1,10 @@
 # Auth Service (mj-auth) - Instructions Détaillées
 
-## 🔐 Vue d'ensemble
+## Vue d'ensemble
 
 Le service d'authentification gère toute la sécurité et la gestion des utilisateurs dans Mountain Journey.
 
-## 🎯 Responsabilités
+## Responsabilités
 
 - Authentification des utilisateurs (Login/Register)
 - Gestion des sessions utilisateur
@@ -13,7 +13,7 @@ Le service d'authentification gère toute la sécurité et la gestion des utilis
 - Gestion des permissions et rôles
 - Logout des utilisateurs
 
-## 🛠️ Stack Technologique
+##  Stack Technologique
 
 - **Framework** : Spring Boot
 - **Language** : Java
@@ -22,7 +22,7 @@ Le service d'authentification gère toute la sécurité et la gestion des utilis
 - **Tokens** : JWT (JSON Web Tokens)
 - **Database** : (À vérifier - MySQL/PostgreSQL/etc.)
 
-## 📂 Structure du Projet
+## Structure du Projet
 
 ```
 mj-auth/
@@ -41,7 +41,7 @@ mj-auth/
 └── Dockerfile               # Docker config
 ```
 
-## 🔌 Endpoints Principaux
+## Endpoints Principaux
 
 ### Authentication
 - `POST /api/auth/register` : Enregistrement nouvel utilisateur
@@ -54,7 +54,7 @@ mj-auth/
 - `PUT /api/users/{id}` : Modifier utilisateur
 - `DELETE /api/users/{id}` : Supprimer utilisateur
 
-## 🔐 JWT Token Structure
+## JWT Token Structure
 
 Les tokens JWT contiennent généralement :
 - **Header** : Algorithme et type
@@ -72,7 +72,7 @@ Exemple payload :
 }
 ```
 
-## 🚀 Commands
+## Commands
 
 ```bash
 npm run auth:install  # Maven clean install
@@ -80,7 +80,7 @@ npm run auth:start    # Démarrage du service (port 8081)
 npm run auth:test     # Tests unitaires
 ```
 
-## ⚙️ Configuration
+##  Configuration
 
 Le fichier `application.properties` contient :
 - Port du service
@@ -99,14 +99,14 @@ jwt.secret=your-secret-key
 jwt.expiration=86400000
 ```
 
-## 🔒 Spring Security
+## Spring Security
 
 - Configure les routes sécurisées
 - Vérifie les tokens JWT
 - Gère les filtres d'authentification
 - Protège les endpoints
 
-## 👥 Modèles de Données
+## Modèles de Données
 
 ### User
 ```
@@ -126,7 +126,7 @@ jwt.expiration=86400000
 - name (ROLE_USER, ROLE_ADMIN, etc.)
 ```
 
-## 🔄 Flux d'Authentification
+## Flux d'Authentification
 
 1. Utilisateur envoie credentials à `/api/auth/login`
 2. Service vérifie les identifiants
@@ -135,7 +135,7 @@ jwt.expiration=86400000
 5. Frontend inclut le token dans Authorization header pour les requêtes futures
 6. Service valide le token à chaque requête
 
-## 🐛 Points d'Attention
+## Points d'Attention
 
 - Vérifier que la base de données est accessible
 - Vérifier que le secret JWT est configuré correctement
